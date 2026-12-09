@@ -119,6 +119,7 @@ fun AppNavigation() {
 
         composable(Rutas.INICIO) {
             InicioScreen(
+                viewModel = viewModel(factory = factory),
                 onCerrarSesion = {
                     authViewModel.cerrarSesion()
                     navController.navigate(Rutas.LOGIN) {
