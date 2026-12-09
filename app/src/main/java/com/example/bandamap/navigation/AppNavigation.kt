@@ -157,7 +157,8 @@ fun AppNavigation() {
                 viewModel = viewModel(factory = factory),
                 onBandaClick = { id -> navController.navigate(Rutas.detalle(id)) },
                 onAgregar = { navController.navigate(Rutas.REGISTRAR) },
-                onVolver = { navController.popBackStack() }
+                onVolver = { navController.popBackStack() },
+                onMostrarMensaje = mostrarMensaje
             )
         }
 
