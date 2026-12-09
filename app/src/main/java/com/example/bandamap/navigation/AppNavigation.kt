@@ -178,6 +178,7 @@ fun AppNavigation() {
         composable(Rutas.REGISTRAR) {
             RegistrarScreen(
                 viewModel = viewModel(factory = factory),
+                buscarViewModel = viewModel(factory = factory),
                 onVolver = { navController.popBackStack() },
                 onMostrarMensaje = mostrarMensaje
             )
@@ -190,6 +191,7 @@ fun AppNavigation() {
             val bandaId = backStackEntry.arguments?.getInt("bandaId") ?: 0
             RegistrarScreen(
                 viewModel = viewModel(factory = factory),
+                buscarViewModel = viewModel(factory = factory),
                 bandaId = bandaId,
                 onVolver = { navController.popBackStack() },
                 onMostrarMensaje = mostrarMensaje

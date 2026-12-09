@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bandamap.data.BandaRepository
 import com.example.bandamap.model.Banda
+import com.example.bandamap.network.ArtistaDeezer
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +38,18 @@ class RegistrarViewModel(private val repository: BandaRepository) : ViewModel() 
 
     // Banda original cuando se edita (para conservar id, imagen y YouTube)
     private var bandaEditando: Banda? = null
+    var imagenUrlDeezer: String = ""
+
+    // Importa datos desde la API de Deezer para autocompletar el formulario
+    fun importarDeDeezer(artista: ArtistaDeezer) {
+        imagenUrlDeezer = artista.foto.orEmpty()
+        _formState.update {
+            it.copy(
+                nombre = artista.name.orEmpty(),
+                descripcion = "Banda en Deezer con ${artista.fans ?: 0} seguidores y ${artista.albumes ?: 0} álbumes producidos."
+            )
+        }
+    }
 
     // Funciones para actualizar cada campo
     fun onNombreChange(valor: String) = _formState.update { it.copy(nombre = valor) }
@@ -93,6 +106,7 @@ class RegistrarViewModel(private val repository: BandaRepository) : ViewModel() 
                         genero = estado.genero.trim(),
                         ciudad = estado.ciudad.trim(),
                         descripcion = estado.descripcion.trim(),
+                        imagenUrl = imagenUrlDeezer,
                         spotify = estado.spotify.trim(),
                         instagram = estado.instagram.trim()
                     )
